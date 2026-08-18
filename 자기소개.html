@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter Moon | 자기소개</title>
+  <style>
+    :root {
+      --ink: #1c2a24;
+      --muted: #5b6b64;
+      --green: #2f6f57;
+      --green-dark: #1e4a3a;
+      --gold: #c4a35a;
+      --paper: #f6f3ec;
+      --white: #ffffff;
+      --line: #e4ddd2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(980px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .logo span { color: var(--green); font-weight: 500; margin-left: 8px; font-size: 14px; }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 280px;
+      justify-self: end;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 50%;
+      display: block;
+      background: var(--white);
+      border: 6px solid var(--white);
+      box-shadow: 0 12px 28px rgba(30, 74, 58, 0.16);
+    }
+
+    .portrait figcaption {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero .role {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 17px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--green-dark);
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 26px;
+      color: var(--green-dark);
+      margin-bottom: 18px;
+    }
+
+    .lead { margin-bottom: 16px; }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--green);
+    }
+
+    .quote {
+      background: #eef6f1;
+      border-left: 4px solid var(--green);
+      padding: 18px 20px;
+      border-radius: 0 10px 10px 0;
+      font-size: 16px;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .topic {
+      background: #eef6f1;
+      color: var(--green-dark);
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      nav ul { display: none; }
+      .grid-2, .grid-3, .hero-inner { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 48px; }
+      .portrait { justify-self: center; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">Peter Moon <span>문병철</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#career">경력</a></li>
+          <li><a href="#approach">접근</a></li>
+          <li><a href="#learning">배움</a></li>
+          <li><a href="#goal">목표</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">SELF INTRODUCTION</div>
+        <h1>사람을 이해하고,<br>실질적으로 돕는 사람이 되고 싶습니다</h1>
+        <p class="role">침구사 · 한약 전문가 · Peter Moon (문병철) · New Zealand</p>
+        <p>뉴질랜드에서 15년 이상 한의학과 침술을 임상에 적용해 온 침구사이자 한약 전문가입니다. 2010년부터 개인 클리닉을 운영하며 통증 관리, 근골격계 질환, 만성 건강 문제와 전반적인 웰빙을 위한 치료를 제공해 왔습니다.</p>
+        <div class="chips">
+          <span class="chip">Acupuncture</span>
+          <span class="chip">Herbal Medicine</span>
+          <span class="chip">통증 관리</span>
+          <span class="chip">서양의학 통합</span>
+          <span class="chip">AI · Web Development</span>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="images/peter-moon.png" alt="Peter Moon (문병철) 프로필 사진">
+        <figcaption>Peter Moon · 문병철</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>나의 소개</h2>
+      <p class="lead">전통 한의학에만 머물지 않고, 현대 서양의학의 해부학, 생리학, 병리학, 약리학적 지식을 함께 공부하고 임상에 적용하는 것을 중요하게 생각합니다.</p>
+      <p>침술을 보다 안전하고 과학적으로 이해하고 설명하기 위해 MRI, X-ray, 초음파, 혈액검사 등 현대의학의 검사 결과와 임상적 소견을 함께 고려합니다.</p>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="wrap">
+      <h2>교육과 전문 경력</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>학력</h3>
+          <p>New Zealand College of Chinese Medicine(NZCCM)에서 침술과 한약을 공부하고 Bachelor of Health Science (Acupuncture and Herbal Medicine) 학위를 취득했습니다.</p>
+        </article>
+        <article class="card">
+          <h3>임상</h3>
+          <p>허리, 목, 어깨, 무릎 등 근골격계 통증을 비롯한 만성 질환을 다루어 왔습니다. 특히 MIO Acupuncture, 해부학 기반 침술, Trigger Point Therapy, Dry Needling에 지속적으로 관심을 갖고 있습니다.</p>
+        </article>
+      </div>
+      <p class="lead" style="margin-top:22px">2012년부터 약 14명의 침구사들과 정기 세미나 모임을 이어오며 임상 경험과 새로운 지식을 나누고 있습니다.</p>
+      <div class="topics">
+        <span class="topic">Type 2 Diabetes</span>
+        <span class="topic">Digestive Issues</span>
+        <span class="topic">Menopause</span>
+        <span class="topic">Infertility</span>
+        <span class="topic">Dementia</span>
+        <span class="topic">Palpitation</span>
+        <span class="topic">Gout</span>
+        <span class="topic">Achilles Tendinopathy</span>
+        <span class="topic">Neck and Shoulder Pain</span>
+        <span class="topic">Lower Back Pain</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <h2>통합적 접근과 사람을 대하는 태도</h2>
+      <p class="lead">한의학의 진단과 치료 원리를 존중하면서도, 현대의학의 해부학, 생리학, 병리학, 임상 근거를 함께 이해하려고 합니다. 이 시각은 환자의 증상을 더 정확하게 이해하고, 필요할 때 적절한 의료기관에 의뢰하는 데에도 도움이 됩니다.</p>
+      <p class="quote">침술이 모든 문제를 해결할 수 있다고 생각하지 않습니다. 효과적인 영역과 그렇지 않은 영역을 구분하고, 환자의 안전을 최우선으로 하며 다른 의료 전문직과 협력하는 것이 좋은 의료인의 자세입니다.</p>
+      <div class="grid-2" style="margin-top:20px">
+        <article class="card">
+          <h3>경청</h3>
+          <p>치료 기술만큼 중요한 것은 환자의 이야기를 듣고 이해하는 것입니다. 만성 통증과 오랜 건강 문제는 신체 증상뿐 아니라 불안, 스트레스, 수면, 생활환경의 영향을 받습니다.</p>
+        </article>
+        <article class="card">
+          <h3>좋은 치료</h3>
+          <p>좋은 치료란 증상만 없애는 것이 아니라, 환자가 자신의 건강을 이해하고 스스로 관리할 수 있도록 돕는 과정이라고 생각합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>다양한 경험</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>병리학</h3>
+          <p>병리학 관련 공부와 경험을 쌓았습니다.</p>
+        </article>
+        <article class="card">
+          <h3>프로그래밍</h3>
+          <p>컴퓨터 프로그래밍을 공부하고 실제 업무에 활용했습니다.</p>
+        </article>
+        <article class="card">
+          <h3>조직 운영</h3>
+          <p>인쇄회사에서 General Manager로 일하며 사람과 조직을 관리했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="wrap">
+      <h2>배움과 새로운 도전</h2>
+      <p class="lead">최근에는 AI, Large Language Models(LLM), Prompt Engineering, Web Development에 큰 관심을 가지고 공부하고 있습니다. AI를 단순히 사용하는 것을 넘어, 실제로 유용한 프로그램과 서비스를 만드는 것이 목표입니다.</p>
+      <div class="topics">
+        <span class="topic">HTML · CSS · JavaScript</span>
+        <span class="topic">VS Code · Cursor</span>
+        <span class="topic">Git · GitHub</span>
+        <span class="topic">Supabase</span>
+        <span class="topic">Google AI Studio</span>
+        <span class="topic">차량 주차 관리</span>
+        <span class="topic">교회 방 예약 시스템</span>
+      </div>
+      <div class="grid-2" style="margin-top:22px">
+        <article class="card">
+          <h3>지속적인 공부</h3>
+          <p>의료 분야에서는 서양의학, 병리학, 통증의학, 심리학, 건강과 웰빙을 계속 공부하고 있습니다. 영어로 자연스럽게 대화하고 전문 내용을 정확하게 표현하는 능력도 키우고 있습니다.</p>
+        </article>
+        <article class="card">
+          <h3>신앙</h3>
+          <p>오랫동안 기독교 신앙을 가지고 있으며, 성경과 개혁주의 신학을 더 깊이 공부하고 있습니다. 지식으로만 이해하지 않고 삶과 신앙에 어떻게 적용할지를 고민합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <div class="wrap">
+      <h2>가치관과 앞으로의 목표</h2>
+      <p class="quote">전문성은 평생 배우는 과정입니다. 서로 다른 분야를 공부하는 이유는 사람을 더 잘 이해하고, 더 유익한 일을 하기 위해서입니다.</p>
+      <p class="lead" style="margin-top:20px">침술과 한약의 전문성을 계속 발전시키면서 현대의학, 특히 통증 관리와 근골격계 질환에서 더 체계적인 임상 접근법을 만들고 싶습니다. 동시에 AI와 소프트웨어 개발 능력을 키워 의료, 교회, 지역사회에 도움이 되는 프로그램을 직접 만들고 싶습니다.</p>
+      <p>궁극적인 목표는 지금까지 쌓아 온 의료 경험, 사람을 이해하는 능력, 기술과 AI에 대한 지식, 그리고 신앙과 가치관을 연결하여 다른 사람들에게 실질적으로 도움이 되는 사람이 되는 것입니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Peter Moon (문병철) · New Zealand
+    </div>
+  </footer>
+</body>
+</html>
